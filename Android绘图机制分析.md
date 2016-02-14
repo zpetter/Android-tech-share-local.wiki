@@ -150,4 +150,5 @@ UNSPECIFIED
     <item android:drawable="@drawable/ic_launcher" android:state_pressed="true"></item>
     <item android:drawable="@drawable/ic_launcher" android:state_focused="true"></item>
 </selector>
+
 [Android绘图机制（二）——自定义View绘制形, 圆形, 三角形, 扇形, 椭圆, 曲线,文字和图片的坐标讲解](http://blog.csdn.net/qq_26787115/article/details/50466655)
