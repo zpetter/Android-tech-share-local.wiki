@@ -1,0 +1,1 @@
+参考：[Android性能优化之如何避免Overdraw](http://www.jianshu.com/p/145fc61011cd)
