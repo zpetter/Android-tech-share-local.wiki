@@ -1,0 +1,2 @@
+通过广播+singleTask 
+退出应用时，跳转到注册广播的Activity 并发出退出命令，SingleTask会清除上面的栈中的内容，再退出
