@@ -98,3 +98,125 @@ PriorityBlockingQueue是一个带优先级的 队列，而不是先进先出队�
 
 6.反射中，Class.forName和classloader的区别
  java中class.forName和classLoader都可用来对类进行加载。前者除了将类的.class文件加载到jvm中之外，还会对类进行解释，执行类中的static块。而classLoader只干一件事情，就是将.class文件加载到jvm中，不会执行static中的内容,只有在newInstance才会去执行static块。
+
+7.java中String、StringBuffer、StringBuilder的区别
+1）.可变与不可变
+
+　　String类中使用字符数组保存字符串，如下就是，因为有“final”修饰符，所以可以知道string对象是不可变的。
+　　　　private final char value[];
+　　StringBuilder与StringBuffer都继承自AbstractStringBuilder类，在AbstractStringBuilder中也是使用字符数组保存字符串，如下就是，可知这两种对象都是可变的。
+　　　　char[] value;
+2）.是否多线程安全
+　　String中的对象是不可变的，也就可以理解为常量，显然线程安全。
+　　AbstractStringBuilder是StringBuilder与StringBuffer的公共父类，定义了一些字符串的基本操作，如expandCapacity、append、insert、indexOf等公共方法。
+　　StringBuffer对方法加了同步锁或者对调用的方法加了同步锁，所以是线程安全的。
+3）.StringBuilder与StringBuffer共同点
+　　StringBuilder与StringBuffer有公共父类AbstractStringBuilder(抽象类)。
+　　抽象类与接口的其中一个区别是：抽象类中可以定义一些子类的公共方法，子类只需要增加新的功能，不需要重复写已经存在的方法；而接口中只是对方法的申明和常量的定义。
+　　StringBuilder、StringBuffer的方法都会调用AbstractStringBuilder中的公共方法，如super.append(...)。只是StringBuffer会在方法上加synchronized关键字，进行同步。
+　　最后，如果程序不是多线程的，那么使用StringBuilder效率高于StringBuffer。
+
+8. hashtable和hashmap的区别
+HashTable有同步举止，HashMap没有
+数据遍历的方式
+Iterator 和 Enumeration
+Iterator
+是否支持fast-fail
+用Iterator遍历，支持fast-fail
+用Enumeration不支持fast-fail.
+支持fast-fail
+是否接受值为null的Key 或Value？
+不接受
+接受
+扩展数组：2*原数组长度+1
+扩展数组： 原数组长度 * 2
+Ø         缺省初始长度为11，
+Ø         初始化时可以指定initial capacity
+
+Ø         缺省初始长度为16，
+Ø         长度始终保持2的n次方
+Ø         初始化时可以指定initial capacity，若不是2的次方，HashMap将选取第一个大于initial capacity 的2n次方值作为其初始长度
+
+9.运行时异常和非运行时异常
+  运行时异常都是RuntimeException类及其子类异常，如NullPointerException、IndexOutOfBoundsException等，这些异常是不检查异常，程序中可以选择捕获处理，也可以不处理。这些异常一般是由程序逻辑错误引起的，程序应该从逻辑角度尽可能避免这类异常的发生。
+  非运行时异常是RuntimeException以外的异常，类型上都属于Exception类及其子类。从程序语法角度讲是必须进行处理的异常，如果不处理，程序就不能编译通过。如IOException、SQLException等以及用户自定义的Exception异常，一般情况下不自定义检查异常。
+
+10.String a= “abc” String b = “abc” String c = new String(“abc”) String d = “ab” + “c” .他们之间用 == 比较的结果
+ "=="操作符的作用
+
+1、用于基本数据类型的比较
+
+2、判断引用是否指向堆内存的同一块地址。
+
+11. String 类的常用方法
+ToLower()    //转为小写字符串"AbC"-->"abc"
+.ToUpper()    //转为大写"AbC" -->"ABC"
+.Trim()       //去掉字符串首尾的空格"  abc "-->"abc"
+.Equals(string value,StringComparison comparisonType);     //相等判断
+                                     //StringComparison.CurrentCulture
+                                     //StringComparison.CurrentCultureIgnoreCase
+                                     //StringComparison.InvariantCulture
+                                     //StringComparison.InvariantCultureIgnoreCase
+                                     //StringComparison.Ordinal
+                                     //StringComparison.OrdinalIgnoreCase
+
+.CompareTo(string value)             //与value比较大小
+
+.Split(params char [] separator)     //separator 是分隔字符，如：','、'|' 等等。     
+.Split(char [] separator ,StringSplitOptions  splitOpt)//StringSplitOptions.RemoveEmptyEntries   
+.Split(string[] separator,StringSplitOptions splitOpt)// 按字符串分隔
+
+.Replace(char oldChar,char newChar)  //替换字符串中的字符，如：'a'替换为'b'
+.Replace(string oldStr,string newStr)//替换字符串中的字符串，如："李时珍"替换为"李秀丽"
+
+.SubString(int startIndex)            //从指定序号开始,一直到最后,组成的字符串
+.SubString(int startIndex,int length) //从指定序号startIndex,连续取length个，如果超过长度会报异常
+
+.Contains(char c)      // 是否包含 字符
+.Contains(string str)  // 是否包含 子字符串
+
+.StartsWith(string str) //是否以str开头,如：http://baidu.com就以http://开头
+.EndsWith(string str)   //是否以str结尾
+
+.IndexOf(char c)        //找到第一个字符c的index，如果没找到返回-1
+.IndexOf(string str)    //找到第一个字符串str的位置
+
+12. Java 的引用类型有哪几种
+⑴强引用（StrongReference）
+强引用是使用最普遍的引用。如果一个对象具有强引用，那垃圾回收器绝不会回收它。当内存空间不足，Java虚拟机宁愿抛出OutOfMemoryError错误，使程序异常终止，也不会靠随意回收具有强引用的对象来解决内存不足的问题。  ps：强引用其实也就是我们平时A a = new A()这个意思。
+
+⑵软引用（SoftReference）
+如果一个对象只具有软引用，则内存空间足够，垃圾回收器就不会回收它；如果内存空间不足了，就会回收这些对象的内存。只要垃圾回收器没有回收它，该对象就可以被程序使用。软引用可用来实现内存敏感的高速缓存（下文给出示例）。
+软引用可以和一个引用队列（ReferenceQueue）联合使用，如果软引用所引用的对象被垃圾回收器回收，Java虚拟机就会把这个软引用加入到与之关联的引用队列中。
+
+⑶弱引用（WeakReference）
+弱引用与软引用的区别在于：只具有弱引用的对象拥有更短暂的生命周期。在垃圾回收器线程扫描它所管辖的内存区域的过程中，一旦发现了只具有弱引用的对象，不管当前内存空间足够与否，都会回收它的内存。不过，由于垃圾回收器是一个优先级很低的线程，因此不一定会很快发现那些只具有弱引用的对象。
+弱引用可以和一个引用队列（ReferenceQueue）联合使用，如果弱引用所引用的对象被垃圾回收，Java虚拟机就会把这个弱引用加入到与之关联的引用队列中。
+
+⑷虚引用（PhantomReference）
+“虚引用”顾名思义，就是形同虚设，与其他几种引用都不同，虚引用并不会决定对象的生命周期。如果一个对象仅持有虚引用，那么它就和没有任何引用一样，在任何时候都可能被垃圾回收器回收。
+虚引用主要用来跟踪对象被垃圾回收器回收的活动。虚引用与软引用和弱引用的一个区别在于：虚引用必须和引用队列 （ReferenceQueue）联合使用。当垃圾回收器准备回收一个对象时，如果发现它还有虚引用，就会在回收对象的内存之前，把这个虚引用加入到与之 关联的引用队列中。
+
+13. 抽象类和接口的区别
+1）抽象类和接口都不能直接实例化，如果要实例化，抽象类变量必须指向实现所有抽象方法的子类对象，接口变量必须指向实现所有接口方法的类对象。
+2）抽象类要被子类继承，接口要被类实现。
+3）接口只能做方法申明，抽象类中可以做方法申明，也可以做方法实现
+4）接口里定义的变量只能是公共的静态的常量，抽象类中的变量是普通变量。
+5）抽象类里的抽象方法必须全部被子类所实现，如果子类不能全部实现父类抽象方法，那么该子类只能是抽象类。同样，一个实现接口的时候，如不能全部实现接口方法，那么该类也只能为抽象类。
+6）抽象方法只能申明，不能实现。abstract void abc();不能写成abstract void abc(){}。
+7）抽象类里可以没有抽象方法
+8）如果一个类里有抽象方法，那么这个类只能是抽象类
+9）抽象方法要被实现，所以不能是静态的，也不能是私有的。
+10）接口可实现接口，并可多实现接口，但类只能单根继承
+
+14.java的基础类型和字节大小
+Int: 4 字节
+Short: 2字节
+Long: 8字节
+Byte: 1字节
+Character: 2字节
+Float: 4字节
+Double: 8字节
+
+二、Java IO
+1. 讲讲IO里面的常见类，字节流、字符流、接口、实现类、方法阻塞
